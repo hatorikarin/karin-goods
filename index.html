@@ -157,7 +157,8 @@ h1 .accent{color:var(--main-deep)}
 .card .visual{
   aspect-ratio:1/.92;display:grid;place-items:center;position:relative;overflow:hidden;
 }
-.card .visual img{width:100%;height:100%;object-fit:cover;display:block}
+/* 商品圖要完整顯示成張，唔可以裁切：用 contain，空位由類型漸變底色填 */
+.card .visual img{width:100%;height:100%;object-fit:contain;display:block;padding:6px}
 .card .visual .art{width:58%;height:58%}
 .card .visual::after{
   content:"";position:absolute;inset:0;
@@ -219,7 +220,7 @@ h1 .accent{color:var(--main-deep)}
 }
 .wish-item .thumb{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;overflow:hidden}
 .wish-item .thumb svg{width:36px;height:36px}
-.wish-item .thumb img{width:100%;height:100%;object-fit:cover}
+.wish-item .thumb img{width:100%;height:100%;object-fit:contain;padding:3px}
 .wish-item .info{flex:1;min-width:0}
 .wish-item .info b{font-size:16px}
 .wish-item .info span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
@@ -567,74 +568,74 @@ var EVENTS = [
 ];
 var GOODS = [
   /* RG34 */
-  { id:"rg34-jacket",   event:"rg34", name:"棒球褸",     type:"服飾",   obtain:"周邊", img:"images/rg34-01.jpg", note:"" },
-  { id:"rg34-warmer",   event:"rg34", name:"電暖蛋",     type:"雜貨",   obtain:"周邊", img:"images/rg34-02.jpg", note:"" },
-  { id:"rg34-keychain", event:"rg34", name:"光柵鎖匙扣", type:"鎖匙扣", obtain:"周邊", img:"images/rg34-03.jpg", note:"" },
+  { id:"rg34-jacket",   event:"rg34", name:"棒球褸",     type:"服飾",   obtain:"周邊", img:"images/rg34-01.png", note:"" },
+  { id:"rg34-warmer",   event:"rg34", name:"電暖蛋",     type:"雜貨",   obtain:"周邊", img:"images/rg34-02.png", note:"" },
+  { id:"rg34-keychain", event:"rg34", name:"光柵鎖匙扣", type:"鎖匙扣", obtain:"周邊", img:"images/rg34-03.png", note:"" },
   { id:"rg34-tsa-lock", event:"rg34", name:"TSA鎖",      type:"雜貨",   obtain:"周邊", img:"images/rg34-04.png", note:"" },
   /* RG33 */
   { id:"rg33-01", event:"rg33", name:"A4貼紙簿",                 type:"簿本",   obtain:"周邊", img:"images/rg33-01.png", note:"" },
   { id:"rg33-02", event:"rg33", name:"微型積木",                 type:"雜貨",   obtain:"周邊", img:"images/rg33-02.png", note:"" },
-  { id:"rg33-03", event:"rg33", name:"鴨舌帽",                   type:"服飾",   obtain:"周邊", img:"images/rg33-03.jpg", note:"" },
+  { id:"rg33-03", event:"rg33", name:"鴨舌帽",                   type:"服飾",   obtain:"周邊", img:"images/rg33-03.png", note:"" },
   { id:"rg33-04", event:"rg33", name:"楓鈴娃娃（10cm）",         type:"娃娃",   obtain:"周邊", img:"images/rg33-04.png", note:"" },
   { id:"rg33-05", event:"rg33", name:"發電機Y2K電話繩",          type:"電話繩", obtain:"周邊", img:"images/rg33-05.png", note:"" },
-  { id:"rg33-06", event:"rg33", name:"楓鈴膠袋",                 type:"袋",     obtain:"特典", img:"images/rg33-06.jpg", note:"" },
-  { id:"rg33-07", event:"rg33", name:"楓鈴襟章（魔法少女服）",   type:"襟章",   obtain:"特典", img:"images/rg33-07.jpg", note:"" },
+  { id:"rg33-06", event:"rg33", name:"楓鈴膠袋",                 type:"袋",     obtain:"特典", img:"images/rg33-06.png", note:"" },
+  { id:"rg33-07", event:"rg33", name:"楓鈴襟章（魔法少女服）",   type:"襟章",   obtain:"特典", img:"images/rg33-07.png", note:"" },
   /* HKVOnly */
-  { id:"hkvonly-01", event:"hkvonly", name:"鳩鈴鎖匙扣（楓鈴上色版）", type:"鎖匙扣", obtain:"周邊", img:"images/hkvonly-01.jpg", note:"" },
+  { id:"hkvonly-01", event:"hkvonly", name:"鳩鈴鎖匙扣（楓鈴上色版）", type:"鎖匙扣", obtain:"周邊", img:"images/hkvonly-01.png", note:"" },
   /* Creative Paradise 25（CP25） */
-  { id:"cp25-01", event:"cp25", name:"痛袋（10cm）",     type:"袋",   obtain:"周邊", img:"images/cp25-01.jpg", note:"" },
-  { id:"cp25-02", event:"cp25", name:"痛袋（15cm）",     type:"袋",   obtain:"周邊", img:"images/cp25-02.jpg", note:"" },
-  { id:"cp25-03", event:"cp25", name:"楓鈴娃娃（12cm）", type:"娃娃", obtain:"周邊", img:"images/cp25-03.jpg", note:"" },
-  { id:"cp25-04", event:"cp25", name:"發電機拼豆",       type:"雜貨", obtain:"周邊", img:"images/cp25-04.jpg", note:"" },
-  { id:"cp25-05", event:"cp25", name:"楓鈴親簽小卡",     type:"卡",   obtain:"特典", img:"images/cp25-05.jpg", note:"" },
+  { id:"cp25-01", event:"cp25", name:"痛袋（10cm）",     type:"袋",   obtain:"周邊", img:"images/cp25-01.png", note:"" },
+  { id:"cp25-02", event:"cp25", name:"痛袋（15cm）",     type:"袋",   obtain:"周邊", img:"images/cp25-02.png", note:"" },
+  { id:"cp25-03", event:"cp25", name:"楓鈴娃娃（12cm）", type:"娃娃", obtain:"周邊", img:"images/cp25-03.png", note:"" },
+  { id:"cp25-04", event:"cp25", name:"發電機拼豆",       type:"雜貨", obtain:"周邊", img:"images/cp25-04.png", note:"" },
+  { id:"cp25-05", event:"cp25", name:"楓鈴親簽小卡",     type:"卡",   obtain:"特典", img:"images/cp25-05.png", note:"" },
   /* RG32 */
-  { id:"rg32-01", event:"rg32", name:"A4 PU皮卡簿",              type:"簿本",   obtain:"周邊", img:"images/rg32-01.jpg", note:"" },
-  { id:"rg32-02", event:"rg32", name:"Pokemon風閃卡",            type:"卡",     obtain:"周邊", img:"images/rg32-02.jpg", note:"" },
-  { id:"rg32-03", event:"rg32", name:"旅行Cheki（日本/泰國）",   type:"Cheki",  obtain:"周邊", img:"images/rg32-03.jpg", note:"" },
-  { id:"rg32-04", event:"rg32", name:"儲錢挑戰刮刮卡",           type:"卡",     obtain:"周邊", img:"images/rg32-04.jpg", note:"" },
-  { id:"rg32-05", event:"rg32", name:"御守（常滿）",             type:"御守",   obtain:"周邊", img:"images/rg32-05.jpg", note:"" },
-  { id:"rg32-06", event:"rg32", name:"御守（財自）",             type:"御守",   obtain:"周邊", img:"images/rg32-06.jpg", note:"" },
-  { id:"rg32-07", event:"rg32", name:"Delay No More便條本",      type:"文具",   obtain:"周邊", img:"images/rg32-07.jpg", note:"" },
-  { id:"rg32-08", event:"rg32", name:"豆豆立牌（魔法少女）",     type:"立牌",   obtain:"周邊", img:"images/rg32-08.jpg", note:"" },
+  { id:"rg32-01", event:"rg32", name:"A4 PU皮卡簿",              type:"簿本",   obtain:"周邊", img:"images/rg32-01.png", note:"" },
+  { id:"rg32-02", event:"rg32", name:"Pokemon風閃卡",            type:"卡",     obtain:"周邊", img:"images/rg32-02.png", note:"" },
+  { id:"rg32-03", event:"rg32", name:"旅行Cheki（日本/泰國）",   type:"Cheki",  obtain:"周邊", img:"images/rg32-03.png", note:"" },
+  { id:"rg32-04", event:"rg32", name:"儲錢挑戰刮刮卡",           type:"卡",     obtain:"周邊", img:"images/rg32-04.png", note:"" },
+  { id:"rg32-05", event:"rg32", name:"御守（常滿）",             type:"御守",   obtain:"周邊", img:"images/rg32-05.png", note:"" },
+  { id:"rg32-06", event:"rg32", name:"御守（財自）",             type:"御守",   obtain:"周邊", img:"images/rg32-06.png", note:"" },
+  { id:"rg32-07", event:"rg32", name:"Delay No More便條本",      type:"文具",   obtain:"周邊", img:"images/rg32-07.png", note:"" },
+  { id:"rg32-08", event:"rg32", name:"豆豆立牌（魔法少女）",     type:"立牌",   obtain:"周邊", img:"images/rg32-08.png", note:"" },
   { id:"rg32-09", event:"rg32", name:"6cm立牌（壹紫楓行）",      type:"立牌",   obtain:"周邊", img:"images/rg32-09.png", note:"" },
-  { id:"rg32-10", event:"rg32", name:"子母匙扣",                 type:"鎖匙扣", obtain:"周邊", img:"images/rg32-10.jpg", note:"" },
-  { id:"rg32-11", event:"rg32", name:"鐳射亞加力色紙（免女郎）", type:"色紙",   obtain:"周邊", img:"images/rg32-11.jpg", note:"" },
-  { id:"rg32-12", event:"rg32", name:"親簽膠卡",                 type:"卡",     obtain:"特典", img:"images/rg32-12.jpg", note:"" },
+  { id:"rg32-10", event:"rg32", name:"子母匙扣",                 type:"鎖匙扣", obtain:"周邊", img:"images/rg32-10.png", note:"" },
+  { id:"rg32-11", event:"rg32", name:"鐳射亞加力色紙（免女郎）", type:"色紙",   obtain:"周邊", img:"images/rg32-11.png", note:"" },
+  { id:"rg32-12", event:"rg32", name:"親簽膠卡",                 type:"卡",     obtain:"特典", img:"images/rg32-12.png", note:"" },
   /* RG31 */
-  { id:"rg31-01", event:"rg31", name:"毛氈",                         type:"雜貨", obtain:"周邊", img:"images/rg31-01.jpg", note:"" },
-  { id:"rg31-02", event:"rg31", name:"木製儲錢箱",                   type:"雜貨", obtain:"周邊", img:"images/rg31-02.jpg", note:"" },
-  { id:"rg31-03", event:"rg31", name:"立牌（3.0魔法少女）",          type:"立牌", obtain:"周邊", img:"images/rg31-03.jpg", note:"" },
-  { id:"rg31-04", event:"rg31", name:"Q版立牌（3.0魔法少女）",       type:"立牌", obtain:"周邊", img:"images/rg31-04.jpg", note:"" },
-  { id:"rg31-05", event:"rg31", name:"豆豆立牌（2.0小紅帽）",        type:"立牌", obtain:"周邊", img:"images/rg31-05.jpg", note:"" },
-  { id:"rg31-06", event:"rg31", name:"血祭盃冠軍立牌組",             type:"立牌", obtain:"周邊", img:"images/rg31-06.jpg", note:"" },
-  { id:"rg31-07", event:"rg31", name:"祈福木牌",                     type:"雜貨", obtain:"周邊", img:"images/rg31-07.jpg", note:"" },
-  { id:"rg31-08", event:"rg31", name:"鈴鐺流蘇木繪馬（3.0魔法少女）", type:"雜貨", obtain:"周邊", img:"images/rg31-08.jpg", note:"" },
-  { id:"rg31-09", event:"rg31", name:"鈴鐺流蘇木繪馬（2.0小紅帽）",   type:"雜貨", obtain:"周邊", img:"images/rg31-09.jpg", note:"" },
-  { id:"rg31-10", event:"rg31", name:"親簽名信片",                   type:"卡",   obtain:"特典", img:"images/rg31-10.jpg", note:"" },
+  { id:"rg31-01", event:"rg31", name:"毛氈",                         type:"雜貨", obtain:"周邊", img:"images/rg31-01.png", note:"" },
+  { id:"rg31-02", event:"rg31", name:"木製儲錢箱",                   type:"雜貨", obtain:"周邊", img:"images/rg31-02.png", note:"" },
+  { id:"rg31-03", event:"rg31", name:"立牌（3.0魔法少女）",          type:"立牌", obtain:"周邊", img:"images/rg31-03.png", note:"" },
+  { id:"rg31-04", event:"rg31", name:"Q版立牌（3.0魔法少女）",       type:"立牌", obtain:"周邊", img:"images/rg31-04.png", note:"" },
+  { id:"rg31-05", event:"rg31", name:"豆豆立牌（2.0小紅帽）",        type:"立牌", obtain:"周邊", img:"images/rg31-05.png", note:"" },
+  { id:"rg31-06", event:"rg31", name:"血祭盃冠軍立牌組",             type:"立牌", obtain:"周邊", img:"images/rg31-06.png", note:"" },
+  { id:"rg31-07", event:"rg31", name:"祈福木牌",                     type:"雜貨", obtain:"周邊", img:"images/rg31-07.png", note:"" },
+  { id:"rg31-08", event:"rg31", name:"鈴鐺流蘇木繪馬（3.0魔法少女）", type:"雜貨", obtain:"周邊", img:"images/rg31-08.png", note:"" },
+  { id:"rg31-09", event:"rg31", name:"鈴鐺流蘇木繪馬（2.0小紅帽）",   type:"雜貨", obtain:"周邊", img:"images/rg31-09.png", note:"" },
+  { id:"rg31-10", event:"rg31", name:"親簽名信片",                   type:"卡",   obtain:"特典", img:"images/rg31-10.png", note:"" },
   /* RG30 */
-  { id:"rg30-01", event:"rg30", name:"立牌（女僕）",           type:"立牌",   obtain:"周邊", img:"images/rg30-01.jpg", note:"" },
-  { id:"rg30-02", event:"rg30", name:"Q版立牌（2.0小紅帽）",   type:"立牌",   obtain:"周邊", img:"images/rg30-02.jpg", note:"" },
-  { id:"rg30-03", event:"rg30", name:"亞加力板（2023年生日）", type:"立牌",   obtain:"周邊", img:"images/rg30-03.jpg", note:"" },
-  { id:"rg30-04", event:"rg30", name:"護照套",                 type:"雜貨",   obtain:"周邊", img:"images/rg30-04.jpg", note:"" },
-  { id:"rg30-05", event:"rg30", name:"鎖匙扣（首次翻唱紀念）", type:"鎖匙扣", obtain:"周邊", img:"images/rg30-05.jpg", note:"" },
-  { id:"rg30-06", event:"rg30", name:"手寫聖誕卡",             type:"卡",     obtain:"特典", img:"images/rg30-06.jpg", note:"" },
+  { id:"rg30-01", event:"rg30", name:"立牌（女僕）",           type:"立牌",   obtain:"周邊", img:"images/rg30-01.png", note:"" },
+  { id:"rg30-02", event:"rg30", name:"Q版立牌（2.0小紅帽）",   type:"立牌",   obtain:"周邊", img:"images/rg30-02.png", note:"" },
+  { id:"rg30-03", event:"rg30", name:"亞加力板（2023年生日）", type:"立牌",   obtain:"周邊", img:"images/rg30-03.png", note:"" },
+  { id:"rg30-04", event:"rg30", name:"護照套",                 type:"雜貨",   obtain:"周邊", img:"images/rg30-04.png", note:"" },
+  { id:"rg30-05", event:"rg30", name:"鎖匙扣（首次翻唱紀念）", type:"鎖匙扣", obtain:"周邊", img:"images/rg30-05.png", note:"" },
+  { id:"rg30-06", event:"rg30", name:"手寫聖誕卡",             type:"卡",     obtain:"特典", img:"images/rg30-06.png", note:"" },
   /* RG29 */
-  { id:"rg29-01", event:"rg29", name:"御守（關關難過關關過）",   type:"御守",   obtain:"周邊", img:"images/rg29-01.jpg", note:"" },
-  { id:"rg29-02", event:"rg29", name:"御守（身體健康）",         type:"御守",   obtain:"周邊", img:"images/rg29-02.jpg", note:"" },
-  { id:"rg29-03", event:"rg29", name:"滑鼠墊（500訂閱紀念）",    type:"滑鼠墊", obtain:"周邊", img:"images/rg29-03.jpg", note:"" },
-  { id:"rg29-04", event:"rg29", name:"鎖匙扣（打機楓鈴）",       type:"鎖匙扣", obtain:"周邊", img:"images/rg29-04.jpg", note:"" },
+  { id:"rg29-01", event:"rg29", name:"御守（關關難過關關過）",   type:"御守",   obtain:"周邊", img:"images/rg29-01.png", note:"" },
+  { id:"rg29-02", event:"rg29", name:"御守（身體健康）",         type:"御守",   obtain:"周邊", img:"images/rg29-02.png", note:"" },
+  { id:"rg29-03", event:"rg29", name:"滑鼠墊（500訂閱紀念）",    type:"滑鼠墊", obtain:"周邊", img:"images/rg29-03.png", note:"" },
+  { id:"rg29-04", event:"rg29", name:"鎖匙扣（打機楓鈴）",       type:"鎖匙扣", obtain:"周邊", img:"images/rg29-04.png", note:"" },
   { id:"rg29-05", event:"rg29", name:"名信片",                   type:"卡",     obtain:"特典", img:"images/rg29-05.png", note:"" },
   /* RG28 */
-  { id:"rg28-01", event:"rg28", name:"立牌（2.0小紅帽）",   type:"立牌",   obtain:"周邊", img:"images/rg28-01.jpg", note:"" },
-  { id:"rg28-02", event:"rg28", name:"膠卡",               type:"卡",     obtain:"周邊", img:"images/rg28-02.jpg", note:"" },
-  { id:"rg28-03", event:"rg28", name:"A4文件夾（聖誕）",   type:"文具",   obtain:"周邊", img:"images/rg28-03.jpg", note:"" },
-  { id:"rg28-04", event:"rg28", name:"Postcard（楓鈴祭）", type:"卡",     obtain:"周邊", img:"images/rg28-04.jpg", note:"" },
-  { id:"rg28-05", event:"rg28", name:"親簽相片",           type:"卡",     obtain:"特典", img:"images/rg28-05.jpg", note:"" },
+  { id:"rg28-01", event:"rg28", name:"立牌（2.0小紅帽）",   type:"立牌",   obtain:"周邊", img:"images/rg28-01.png", note:"" },
+  { id:"rg28-02", event:"rg28", name:"膠卡",               type:"卡",     obtain:"周邊", img:"images/rg28-02.png", note:"" },
+  { id:"rg28-03", event:"rg28", name:"A4文件夾（聖誕）",   type:"文具",   obtain:"周邊", img:"images/rg28-03.png", note:"" },
+  { id:"rg28-04", event:"rg28", name:"Postcard（楓鈴祭）", type:"卡",     obtain:"周邊", img:"images/rg28-04.png", note:"" },
+  { id:"rg28-05", event:"rg28", name:"親簽相片",           type:"卡",     obtain:"特典", img:"images/rg28-05.png", note:"" },
   /* 與楓鈴激戰2.0（先後次序待確認） */
   { id:"gekisen2-01", event:"gekisen2", name:"立牌（便服）",     type:"立牌",   obtain:"周邊", img:"images/geki2-01.png", note:"" },
-  { id:"gekisen2-02", event:"gekisen2", name:"滑鼠墊（打Deck）", type:"滑鼠墊", obtain:"周邊", img:"images/geki2-02.jpg", note:"" },
-  { id:"gekisen2-03", event:"gekisen2", name:"卡套",             type:"雜貨",   obtain:"周邊", img:"images/geki2-03.jpg", note:"" },
-  { id:"gekisen2-04", event:"gekisen2", name:"流鬚電話繩",       type:"電話繩", obtain:"周邊", img:"images/geki2-04.jpg", note:"" }
+  { id:"gekisen2-02", event:"gekisen2", name:"滑鼠墊（打Deck）", type:"滑鼠墊", obtain:"周邊", img:"images/geki2-02.png", note:"" },
+  { id:"gekisen2-03", event:"gekisen2", name:"卡套",             type:"雜貨",   obtain:"周邊", img:"images/geki2-03.png", note:"" },
+  { id:"gekisen2-04", event:"gekisen2", name:"流鬚電話繩",       type:"電話繩", obtain:"周邊", img:"images/geki2-04.png", note:"" }
 ];
 var OBTAIN_ORDER = ["周邊", "免費", "特典"];
 function obtainOf(g){ return g.obtain || "周邊"; }
