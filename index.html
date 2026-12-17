@@ -155,11 +155,18 @@ h1 .accent{color:var(--main-deep)}
 }
 .card.owned{border-color:var(--main)}
 .card .visual{
-  aspect-ratio:1/.92;display:grid;place-items:center;position:relative;overflow:hidden;
+  aspect-ratio:1/.92;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
 }
-/* 商品圖要完整顯示成張，唔可以裁切：用 contain，空位由類型漸變底色填 */
-.card .visual img{width:100%;height:100%;object-fit:contain;display:block;padding:6px}
-.card .visual .art{width:58%;height:58%}
+/* 商品圖要完整顯示成張，唔可以裁切：用 contain，空位由類型漸變底色填；
+   上下左右置中（flex 置中個圖框，object-position 置中框入面張圖）。
+   唔好用 display:grid;place-items:center：單一 auto track 會貼住
+   左上角，圖同佔位插圖都會偏左偏上，唔係置中。 */
+.card .visual img{
+  width:100%;height:100%;object-fit:contain;object-position:50% 50%;
+  display:block;padding:6px;margin:auto;
+}
+.card .visual .art{width:58%;height:58%;display:block;margin:auto;flex:0 0 auto}
 .card .visual::after{
   content:"";position:absolute;inset:0;
   background:radial-gradient(circle at 85% 12%,rgba(255,255,255,.5),transparent 42%);
@@ -218,9 +225,9 @@ h1 .accent{color:var(--main-deep)}
   border:1.5px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px;
   box-shadow:var(--shadow);
 }
-.wish-item .thumb{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;overflow:hidden}
-.wish-item .thumb svg{width:36px;height:36px}
-.wish-item .thumb img{width:100%;height:100%;object-fit:contain;padding:3px}
+.wish-item .thumb{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden}
+.wish-item .thumb svg{width:36px;height:36px;display:block;margin:auto}
+.wish-item .thumb img{width:100%;height:100%;object-fit:contain;object-position:50% 50%;display:block;padding:3px;margin:auto}
 .wish-item .info{flex:1;min-width:0}
 .wish-item .info b{font-size:16px}
 .wish-item .info span{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
