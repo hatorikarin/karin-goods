@@ -229,37 +229,89 @@ h1 .accent{color:var(--main-deep)}
 }
 .unwish{color:var(--muted);font-size:13px;padding:8px 4px;flex:0 0 auto;text-decoration:underline}
 
-/* ---------- stamps ---------- */
+/* ---------- stamps（彩虹蓋章：RG34 起，每場一色） ---------- */
+.rainbow-box{
+  background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:18px 20px 14px;margin-bottom:16px;box-shadow:var(--shadow);
+}
+.rainbow-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rainbow-head h3{margin:0;font-family:"Zen Maru Gothic",sans-serif;font-size:17px}
+.rainbow-head .rcount{font-weight:900;color:var(--main-deep);font-size:14px}
+.rainbow-bar{display:flex;gap:4px;margin:14px 0 6px}
+.rainbow-seg{
+  flex:1 1 0;height:16px;border-radius:99px;
+  background:color-mix(in srgb,var(--seg) 14%,var(--card));
+  border:1.5px dashed color-mix(in srgb,var(--seg) 45%,var(--card));
+}
+.rainbow-seg.filled{
+  background:var(--seg);border:1.5px solid var(--seg);
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);
+}
+.rainbow-labels{display:flex;gap:4px}
+.rainbow-labels span{flex:1 1 0;text-align:center;font-size:11.5px;font-weight:700;color:var(--muted)}
+.rainbow-labels span.filled{color:var(--seg);font-weight:900}
+.rainbow-box p{margin:10px 0 0;color:var(--muted);font-size:13px;line-height:1.75}
 .stamp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 @media(min-width:640px){.stamp-grid{grid-template-columns:repeat(3,1fr)}}
 .stamp-slot{
   background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
-  padding:22px 14px 18px;text-align:center;box-shadow:var(--shadow);
+  padding:22px 12px 18px;text-align:center;box-shadow:var(--shadow);
 }
+.stamp-slot.got{border-color:color-mix(in srgb,var(--stamp) 55%,var(--line))}
+/* 印面：小圖同場次名（例如 RG34）一齊顯示，唔會互相取代——
+   上半係圖，下半係場次名大字，之後先係日期同「到此一遊」。 */
 .stamp{
-  width:132px;height:132px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;
-  position:relative;transform:rotate(-6deg);
+  width:min(152px,100%);aspect-ratio:1/1;margin:0 auto 14px;border-radius:50%;
+  display:grid;place-items:center;
+  position:relative;transform:rotate(var(--tilt,-6deg));text-align:center;
 }
 .stamp .inner{
-  width:112px;height:112px;border-radius:50%;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:1px;padding:8px;
+  width:calc(100% - 18px);height:calc(100% - 18px);border-radius:50%;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:0;padding:10px 8px 8px;
+  overflow:hidden;
 }
-.stamp svg{width:34px;height:34px}
-.stamp .sname{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:16px;line-height:1.2}
-.stamp .sdate{font-size:10.5px;font-weight:700;letter-spacing:.06em}
-.stamp-slot.got .stamp{
-  border:3.5px solid var(--maple);color:var(--maple);
-  background:radial-gradient(circle,rgba(217,85,44,.07),transparent 70%);
-  box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 5px rgba(217,85,44,.35);
+.stamp svg{width:42px;height:42px;flex:0 0 auto}
+.stamp-art{
+  position:relative;width:100%;flex:1 1 auto;min-height:0;
+  display:grid;place-items:center;
+}
+.stamp-art .stamp-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;
+}
+.stamp-art.has-img svg{visibility:hidden}
+.stamp.locked .stamp-img{filter:grayscale(1);opacity:.4}
+.stamp .sname{
+  font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:21px;
+  line-height:1.15;letter-spacing:.06em;overflow-wrap:anywhere;
+  margin-top:3px;padding:3px 12px 0;
+  border-top:1.5px dashed color-mix(in srgb,var(--stamp) 45%,transparent);
+}
+.stamp .sdate{font-size:10px;font-weight:700;letter-spacing:.05em;line-height:1.3}
+.stamp .svisit{font-size:9.5px;font-weight:900;letter-spacing:.34em;margin-left:.34em;line-height:1.45}
+.stamp.got{
+  border:3.5px solid var(--stamp);color:var(--stamp);
+  background:radial-gradient(circle,color-mix(in srgb,var(--stamp) 11%,transparent),transparent 72%);
+  box-shadow:inset 0 0 0 3px var(--card),inset 0 0 0 5px color-mix(in srgb,var(--stamp) 38%,transparent);
   animation:stampIn .45s cubic-bezier(.2,1.6,.4,1);
 }
-.stamp-slot.got .stamp .inner{border:1.5px dashed rgba(217,85,44,.55)}
-@keyframes stampIn{0%{transform:rotate(-6deg) scale(1.7);opacity:0}100%{transform:rotate(-6deg) scale(1);opacity:1}}
-.stamp-slot.locked .stamp{border:3px dashed var(--line);color:var(--muted);transform:none;opacity:.75}
-.stamp-slot.locked .stamp .inner{border:1.5px dashed var(--line)}
+.stamp.got .inner{border:1.5px dashed color-mix(in srgb,var(--stamp) 58%,transparent)}
+@keyframes stampIn{0%{transform:rotate(var(--tilt,-6deg)) scale(1.7);opacity:0}100%{transform:rotate(var(--tilt,-6deg)) scale(1);opacity:1}}
+.stamp.locked{
+  border:3px dashed color-mix(in srgb,var(--stamp) 48%,var(--line));
+  color:color-mix(in srgb,var(--stamp) 62%,var(--muted));
+  background:radial-gradient(circle,color-mix(in srgb,var(--stamp) 6%,transparent),transparent 72%);
+  transform:none;opacity:.85;
+}
+.stamp.locked .inner{border:1.5px dashed color-mix(in srgb,var(--stamp) 34%,var(--line))}
 .stamp-slot h3{margin:0 0 4px;font-size:16.5px;font-family:"Zen Maru Gothic",sans-serif}
+.stamp-slot h3 .cdot{
+  display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--stamp);
+  margin-right:7px;vertical-align:-1px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15);
+}
+.stamp-slot.locked h3 .cdot{background:color-mix(in srgb,var(--stamp) 35%,var(--card));border:1.5px dashed var(--stamp)}
 .stamp-slot p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
-.stamp-slot .claimed{color:var(--maple);font-weight:900}
+.stamp-slot .claimed{color:var(--stamp);font-weight:900}
 .codebox{
   margin-top:22px;background:var(--card);border:1.5px solid var(--line);
   border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);
@@ -417,11 +469,12 @@ footer a{color:var(--main-deep);font-weight:700;text-decoration:none;padding:6px
       <h2>蓋章冊</h2>
       <span class="meta" id="stampMeta"></span>
     </div>
+    <div class="rainbow-box" id="rainbowBox"></div>
     <div class="stamp-grid" id="stampGrid"></div>
 
     <div class="codebox">
       <h3>去到會場，吸返個印仔</h3>
-      <p>每場同人展，楓鈴攤位都會放一個 QR code。嚟到現場掃一掃，嗰場嘅電子蓋章就會自動入冊。如果掃唔到，可以喺下面輸入攤位展示嘅打卡碼。</p>
+      <p>由 RG34 開始，每場同人展都有一個專屬顏色嘅蓋章，儲齊七場就拼成一道彩虹。楓鈴攤位會放一個 QR code，嚟到現場掃一掃，嗰場嘅電子蓋章就會自動入冊。如果掃唔到，可以喺下面輸入攤位展示嘅打卡碼。</p>
       <form class="code-row" id="codeForm">
         <input id="codeInput" type="text" placeholder="輸入打卡碼" autocomplete="off" autocapitalize="characters" aria-label="打卡碼">
         <button class="primary-btn" type="submit">吸印仔</button>
@@ -448,7 +501,7 @@ footer a{color:var(--main-deep);font-weight:700;text-decoration:none;padding:6px
       </li>
       <li>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5" stroke-dasharray="3 3"/></svg>
-        <span>每場同人展都有專屬<strong>蓋章</strong>，嚟楓鈴攤位掃 QR code 先拎到，集齊唔同場次嘅印仔。</span>
+        <span>由 RG34 開始，每場同人展都有一個唔同顏色嘅<strong>蓋章</strong>，嚟楓鈴攤位掃 QR code 先拎到，儲齊七色拼成彩虹。</span>
       </li>
       <li>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>
@@ -487,6 +540,15 @@ footer a{color:var(--main-deep);font-weight:700;text-decoration:none;padding:6px
            冇圖留空字串，會自動用類型插圖。
    場次次序跟楓鈴講嘅先後排（新到舊）；「與楓鈴激戰2.0」
    實際先後未確認，暫放最後，問返楓鈴先再調。
+   蓋章由 RG34 開始（STAMP_START_ID），之前嘅舊場次唔入
+   蓋章冊；顏色唔使人手填，程式按場次先後自動派彩虹色
+   （RG34 紅、下一場橙……儲齊七色再由紅開始下一道）。
+   新場次加喺 EVENTS 最前，填返 codeHash 就吸到印；
+   未填 codeHash 會先顯示虛線預覽位。
+   印面係圖加場次名一齊顯示（圖喺上、RG34 字喺下）。
+   小圖由楓鈴自己上載去 GitHub images 資料夾，
+   檔名 stamp-<場次id>.png（RG34 即 images/stamp-rg34.png）；
+   未上載會自動用手繪楓葉頂住，唔使改程式。
    日本 Cheki 未定整唔整，Hold 住唔入圖鑑住。
    ============================================================ */
 var EVENTS = [
@@ -508,13 +570,13 @@ var GOODS = [
   { id:"rg34-jacket",   event:"rg34", name:"棒球褸",     type:"服飾",   obtain:"周邊", img:"images/rg34-01.jpg", note:"" },
   { id:"rg34-warmer",   event:"rg34", name:"電暖蛋",     type:"雜貨",   obtain:"周邊", img:"images/rg34-02.jpg", note:"" },
   { id:"rg34-keychain", event:"rg34", name:"光柵鎖匙扣", type:"鎖匙扣", obtain:"周邊", img:"images/rg34-03.jpg", note:"" },
-  { id:"rg34-tsa-lock", event:"rg34", name:"TSA鎖",      type:"雜貨",   obtain:"周邊", img:"images/rg34-04.jpg", note:"" },
+  { id:"rg34-tsa-lock", event:"rg34", name:"TSA鎖",      type:"雜貨",   obtain:"周邊", img:"images/rg34-04.png", note:"" },
   /* RG33 */
-  { id:"rg33-01", event:"rg33", name:"A4貼紙簿",                 type:"簿本",   obtain:"周邊", img:"images/rg33-01.jpg", note:"" },
-  { id:"rg33-02", event:"rg33", name:"微型積木",                 type:"雜貨",   obtain:"周邊", img:"images/rg33-02.jpg", note:"" },
+  { id:"rg33-01", event:"rg33", name:"A4貼紙簿",                 type:"簿本",   obtain:"周邊", img:"images/rg33-01.png", note:"" },
+  { id:"rg33-02", event:"rg33", name:"微型積木",                 type:"雜貨",   obtain:"周邊", img:"images/rg33-02.png", note:"" },
   { id:"rg33-03", event:"rg33", name:"鴨舌帽",                   type:"服飾",   obtain:"周邊", img:"images/rg33-03.jpg", note:"" },
-  { id:"rg33-04", event:"rg33", name:"楓鈴娃娃（10cm）",         type:"娃娃",   obtain:"周邊", img:"images/rg33-04.jpg", note:"" },
-  { id:"rg33-05", event:"rg33", name:"發電機Y2K電話繩",          type:"電話繩", obtain:"周邊", img:"images/rg33-05.jpg", note:"" },
+  { id:"rg33-04", event:"rg33", name:"楓鈴娃娃（10cm）",         type:"娃娃",   obtain:"周邊", img:"images/rg33-04.png", note:"" },
+  { id:"rg33-05", event:"rg33", name:"發電機Y2K電話繩",          type:"電話繩", obtain:"周邊", img:"images/rg33-05.png", note:"" },
   { id:"rg33-06", event:"rg33", name:"楓鈴膠袋",                 type:"袋",     obtain:"特典", img:"images/rg33-06.jpg", note:"" },
   { id:"rg33-07", event:"rg33", name:"楓鈴襟章（魔法少女服）",   type:"襟章",   obtain:"特典", img:"images/rg33-07.jpg", note:"" },
   /* HKVOnly */
@@ -534,7 +596,7 @@ var GOODS = [
   { id:"rg32-06", event:"rg32", name:"御守（財自）",             type:"御守",   obtain:"周邊", img:"images/rg32-06.jpg", note:"" },
   { id:"rg32-07", event:"rg32", name:"Delay No More便條本",      type:"文具",   obtain:"周邊", img:"images/rg32-07.jpg", note:"" },
   { id:"rg32-08", event:"rg32", name:"豆豆立牌（魔法少女）",     type:"立牌",   obtain:"周邊", img:"images/rg32-08.jpg", note:"" },
-  { id:"rg32-09", event:"rg32", name:"6cm立牌（壹紫楓行）",      type:"立牌",   obtain:"周邊", img:"images/rg32-09.jpg", note:"" },
+  { id:"rg32-09", event:"rg32", name:"6cm立牌（壹紫楓行）",      type:"立牌",   obtain:"周邊", img:"images/rg32-09.png", note:"" },
   { id:"rg32-10", event:"rg32", name:"子母匙扣",                 type:"鎖匙扣", obtain:"周邊", img:"images/rg32-10.jpg", note:"" },
   { id:"rg32-11", event:"rg32", name:"鐳射亞加力色紙（免女郎）", type:"色紙",   obtain:"周邊", img:"images/rg32-11.jpg", note:"" },
   { id:"rg32-12", event:"rg32", name:"親簽膠卡",                 type:"卡",     obtain:"特典", img:"images/rg32-12.jpg", note:"" },
@@ -561,7 +623,7 @@ var GOODS = [
   { id:"rg29-02", event:"rg29", name:"御守（身體健康）",         type:"御守",   obtain:"周邊", img:"images/rg29-02.jpg", note:"" },
   { id:"rg29-03", event:"rg29", name:"滑鼠墊（500訂閱紀念）",    type:"滑鼠墊", obtain:"周邊", img:"images/rg29-03.jpg", note:"" },
   { id:"rg29-04", event:"rg29", name:"鎖匙扣（打機楓鈴）",       type:"鎖匙扣", obtain:"周邊", img:"images/rg29-04.jpg", note:"" },
-  { id:"rg29-05", event:"rg29", name:"名信片",                   type:"卡",     obtain:"特典", img:"images/rg29-05.jpg", note:"" },
+  { id:"rg29-05", event:"rg29", name:"名信片",                   type:"卡",     obtain:"特典", img:"images/rg29-05.png", note:"" },
   /* RG28 */
   { id:"rg28-01", event:"rg28", name:"立牌（2.0小紅帽）",   type:"立牌",   obtain:"周邊", img:"images/rg28-01.jpg", note:"" },
   { id:"rg28-02", event:"rg28", name:"膠卡",               type:"卡",     obtain:"周邊", img:"images/rg28-02.jpg", note:"" },
@@ -569,13 +631,45 @@ var GOODS = [
   { id:"rg28-04", event:"rg28", name:"Postcard（楓鈴祭）", type:"卡",     obtain:"周邊", img:"images/rg28-04.jpg", note:"" },
   { id:"rg28-05", event:"rg28", name:"親簽相片",           type:"卡",     obtain:"特典", img:"images/rg28-05.jpg", note:"" },
   /* 與楓鈴激戰2.0（先後次序待確認） */
-  { id:"gekisen2-01", event:"gekisen2", name:"立牌（便服）",     type:"立牌",   obtain:"周邊", img:"images/geki2-01.jpg", note:"" },
+  { id:"gekisen2-01", event:"gekisen2", name:"立牌（便服）",     type:"立牌",   obtain:"周邊", img:"images/geki2-01.png", note:"" },
   { id:"gekisen2-02", event:"gekisen2", name:"滑鼠墊（打Deck）", type:"滑鼠墊", obtain:"周邊", img:"images/geki2-02.jpg", note:"" },
   { id:"gekisen2-03", event:"gekisen2", name:"卡套",             type:"雜貨",   obtain:"周邊", img:"images/geki2-03.jpg", note:"" },
   { id:"gekisen2-04", event:"gekisen2", name:"流鬚電話繩",       type:"電話繩", obtain:"周邊", img:"images/geki2-04.jpg", note:"" }
 ];
 var OBTAIN_ORDER = ["周邊", "免費", "特典"];
 function obtainOf(g){ return g.obtain || "周邊"; }
+
+/* ---------- 彩虹蓋章 ----------
+   蓋章冊淨係收 RG34 打後嘅場次，舊場次唔顯示。
+   EVENTS 係新到舊排，所以 RG34 之前（index 細過佢）嘅
+   就係之後嘅新場次；顏色按時間先後派，RG34 係紅色。 */
+var STAMP_START_ID = "rg34";
+var RAINBOW = [
+  { name:"紅", color:"#d93a2b" },
+  { name:"橙", color:"#e8730c" },
+  { name:"黃", color:"#c79400" },
+  { name:"綠", color:"#2e9e5b" },
+  { name:"藍", color:"#2f7fd0" },
+  { name:"靛", color:"#5468d4" },
+  { name:"紫", color:"#8b4fc0" }
+];
+var STAMP_TILTS = [-6, 4, -3, 5, -5, 3, -4];
+function stampEvents(){
+  var start = -1;
+  EVENTS.forEach(function(e, i){ if (e.id === STAMP_START_ID) start = i; });
+  if (start === -1) return [];
+  /* 回傳時間先後：RG34 排第一，之後嘅場次順住落 */
+  return EVENTS.slice(0, start + 1).reverse();
+}
+function stampInfo(ev){
+  var list = stampEvents(), idx = -1;
+  list.forEach(function(e, i){ if (e.id === ev.id) idx = i; });
+  if (idx === -1) return null;
+  var c = RAINBOW[idx % RAINBOW.length];
+  return { index:idx, colorIndex:idx % RAINBOW.length,
+           color:c.color, colorName:c.name,
+           tilt:STAMP_TILTS[idx % STAMP_TILTS.length] };
+}
 
 /* ---------- 類型插圖（冇相嗰陣用） ---------- */
 var TYPE_STYLE = {
@@ -656,13 +750,13 @@ function toast(text){
 function renderStats(){
   var total = GOODS.length, owned = ownedCount(GOODS);
   var want = state.want.filter(function(id){ return goodsById(id) && !isOwned(id); }).length;
-  var stampEvents = EVENTS.filter(function(e){ return e.codeHash; });
-  var stamps = stampEvents.filter(function(e){ return state.stamps[e.id]; }).length;
+  var sEvents = stampEvents();
+  var stamps = sEvents.filter(function(e){ return state.stamps[e.id]; }).length;
   var pct = total ? Math.round(owned/total*100) : 0;
   $("#stats").innerHTML =
     '<span class="stat">已收藏 <b>' + owned + ' / ' + total + '</b>（' + pct + '%）</span>' +
     '<span class="stat">想收 <b>' + want + '</b> 件</span>' +
-    '<span class="stat">蓋章 <b>' + stamps + ' / ' + stampEvents.length + '</b></span>';
+    '<span class="stat">蓋章 <b>' + stamps + ' / ' + sEvents.length + '</b></span>';
   $("#progressFill").style.width = pct + "%";
   $("#progressbar").setAttribute("aria-valuenow", pct);
   $("#wishBadge").textContent = want;
@@ -679,10 +773,11 @@ function renderEvents(){
     '<span class="eprog">' + owned + ' / ' + total + '</span></button>';
   EVENTS.forEach(function(ev){
     var list = GOODS.filter(function(g){ return g.event===ev.id; });
-    var got = !!state.stamps[ev.id];
+    var info = stampInfo(ev);
+    var got = !!(info && state.stamps[ev.id]);
     html += '<button class="event-btn" data-event="' + esc(ev.id) + '" aria-pressed="' + (ui.event===ev.id) + '">' +
       '<span class="ring">' + MAPLE_SVG.replace('currentColor','#d9552c') +
-      (got ? '<span class="stamp-dot">' + CHECK_SVG + '</span>' : '') + '</span>' +
+      (got ? '<span class="stamp-dot" style="background:' + info.color + '">' + CHECK_SVG + '</span>' : '') + '</span>' +
       '<span class="ename">' + esc(ev.name) + '</span>' +
       '<span class="eprog">' + ownedCount(list) + ' / ' + list.length + '</span></button>';
   });
@@ -837,27 +932,85 @@ function renderWishlist(){
   }).join("");
 }
 
-/* ---------- 蓋章冊 ---------- */
+/* ---------- 蓋章冊（RG34 起，彩虹色序） ---------- */
+/* 印面係圖加字一齊：上半小圖、下半場次名大字（例如 RG34），
+   有圖嗰陣都唔會遮住場次名。
+   小圖由楓鈴自己上載去 GitHub images 資料夾，
+   檔名 stamp-<場次id>.png（例如 images/stamp-rg34.png）。
+   未上載／載入失敗嗰陣，自動顯示返手繪楓葉，唔爛版。 */
+document.addEventListener("load", function(e){
+  var img = e.target;
+  if (img && img.classList && img.classList.contains("stamp-img") && img.parentNode) {
+    img.parentNode.classList.add("has-img");
+  }
+}, true);
+document.addEventListener("error", function(e){
+  var img = e.target;
+  if (img && img.classList && img.classList.contains("stamp-img")) img.remove();
+}, true);
+
 function stampHtml(ev, got){
-  return '<div class="stamp"><div class="inner">' + MAPLE_SVG +
+  var info = stampInfo(ev);
+  if (!info) return "";
+  return '<div class="stamp ' + (got ? 'got' : 'locked') + '" style="--stamp:' + info.color +
+      ';--tilt:' + info.tilt + 'deg"><div class="inner">' +
+    '<span class="stamp-art">' + MAPLE_SVG +
+      '<img class="stamp-img" src="images/stamp-' + esc(ev.id) + '.png" alt="" loading="lazy"></span>' +
     '<span class="sname">' + esc(ev.name) + '</span>' +
     '<span class="sdate">' + esc(ev.dateLabel) + (ev.booth ? ' · ' + esc(ev.booth) : '') + '</span>' +
+    '<span class="svisit">到此一遊</span>' +
   '</div></div>';
 }
 function renderStamps(){
-  /* 只有出咗打卡碼嘅場次先有蓋章；舊場次未有碼，唔入冊住 */
-  var stampEvents = EVENTS.filter(function(e){ return e.codeHash; });
-  var got = stampEvents.filter(function(e){ return state.stamps[e.id]; }).length;
-  $("#stampMeta").textContent = "已收集 " + got + " / " + stampEvents.length + " 個印仔";
-  $("#stampGrid").innerHTML = stampEvents.map(function(ev){
-    var when = state.stamps[ev.id];
-    return '<div class="stamp-slot ' + (when ? 'got' : 'locked') + '">' +
+  /* 淨係 RG34 打後嘅場次入冊，舊場次唔顯示；
+     按時間先後排，顏色順住彩虹紅橙黃綠藍靛紫 */
+  var list = stampEvents();
+  var got = list.filter(function(e){ return state.stamps[e.id]; }).length;
+  $("#stampMeta").textContent = "已收集 " + got + " / " + list.length + " 個印仔";
+
+  var collectedColors = {};
+  list.forEach(function(ev){
+    if (state.stamps[ev.id]) collectedColors[stampInfo(ev).colorIndex] = true;
+  });
+  var colorCount = Object.keys(collectedColors).length;
+  var segs = RAINBOW.map(function(c, i){
+    var filled = !!collectedColors[i];
+    return '<span class="rainbow-seg' + (filled ? ' filled' : '') +
+      '" style="--seg:' + c.color + '" title="' + c.name + '色"></span>';
+  }).join("");
+  var labels = RAINBOW.map(function(c, i){
+    return '<span class="' + (collectedColors[i] ? 'filled' : '') +
+      '" style="--seg:' + c.color + '">' + c.name + '</span>';
+  }).join("");
+  var rainbowMsg = colorCount >= RAINBOW.length
+    ? "七色儲齊，彩虹完成啦！之後嘅場次會由紅色開始，儲下一道彩虹。"
+    : colorCount === 0
+      ? "由 RG34 嘅紅色印開始，每場儲一隻色，儲齊七色就拼成一道彩虹。"
+      : "已經儲到 " + colorCount + " 色，仲差 " + (RAINBOW.length - colorCount) +
+        " 色就儲齊彩虹，下一場記得嚟吸印。";
+  $("#rainbowBox").innerHTML =
+    '<div class="rainbow-head"><h3>彩虹收集</h3>' +
+    '<span class="rcount">已儲 ' + colorCount + ' / ' + RAINBOW.length + ' 色</span></div>' +
+    '<div class="rainbow-bar" role="img" aria-label="彩虹收集進度：已儲 ' + colorCount +
+      ' 色，仲差 ' + (RAINBOW.length - colorCount) + ' 色">' + segs + '</div>' +
+    '<div class="rainbow-labels" aria-hidden="true">' + labels + '</div>' +
+    '<p>' + rainbowMsg + '</p>';
+
+  $("#stampGrid").innerHTML = list.map(function(ev){
+    var when = state.stamps[ev.id], info = stampInfo(ev);
+    var lockedText = ev.codeHash
+      ? esc(ev.dateLabel) + (ev.booth ? ' · 攤位 ' + esc(ev.booth) : '') +
+        '<br>嚟到會場掃 QR code 先拎到'
+      : esc(ev.dateLabel) + (ev.booth ? ' · 攤位 ' + esc(ev.booth) : '') +
+        '<br>打卡碼準備中，開場嗰陣嚟攤位掃 QR code';
+    return '<div class="stamp-slot ' + (when ? 'got' : 'locked') +
+        '" style="--stamp:' + info.color + '">' +
       stampHtml(ev, !!when) +
-      '<h3>' + esc(ev.stampText || ev.name) + '</h3>' +
+      '<h3><span class="cdot" aria-hidden="true"></span>' +
+        esc(ev.name) + ' · ' + info.colorName + '色印</h3>' +
       (when
         ? '<p class="claimed">已吸印 ✓</p><p>' + esc(when) + ' 喺會場拎到</p>'
-        : '<p>' + esc(ev.dateLabel) + (ev.booth ? ' · 攤位 ' + esc(ev.booth) : '') +
-          '<br>嚟到會場掃 QR code 先拎到</p>') +
+        : '<p>' + lockedText + '</p>') +
     '</div>';
   }).join("");
 }
@@ -874,7 +1027,7 @@ function claimStamp(code, silent){
   if (!norm) return Promise.resolve(false);
   return sha256Hex(norm).then(function(hash){
   var ev = null;
-  EVENTS.forEach(function(e){ if (e.codeHash && e.codeHash === hash) ev = e; });
+  stampEvents().forEach(function(e){ if (e.codeHash && e.codeHash === hash) ev = e; });
   var msg = $("#codeMsg");
   if (!ev) {
     if (!silent) { msg.className = "msg err"; msg.textContent = "呢個打卡碼唔啱喎，再檢查吓攤位上面嘅碼啦。"; }
@@ -891,20 +1044,21 @@ function claimStamp(code, silent){
   save(); renderAll(); switchTab("stamps");
   if (!silent) { msg.className = "msg ok"; msg.textContent = "成功吸到 " + ev.name + " 嘅章！"; }
   showStampModal(ev);
-  leafRain();
+  leafRain(ev);
   return true;
   });
 }
 
 function showStampModal(ev){
+  var info = stampInfo(ev);
   openModal(
-    stampHtml(ev, true).replace('class="stamp"','class="stamp" style="border:3.5px solid var(--maple);color:var(--maple);background:radial-gradient(circle,rgba(217,85,44,.07),transparent 70%)"') +
-    '<h3>蓋到 ' + esc(ev.name) + ' 嘅章啦！</h3>' +
-    '<p>多謝你嚟到會場搵楓鈴。<br>呢個印仔已經入咗你嘅 蓋章冊，下一場再嚟集齊啦。</p>' +
+    stampHtml(ev, true) +
+    '<h3>蓋到 ' + esc(ev.name) + ' 嘅' + (info ? info.colorName + '色' : '') + '章啦！</h3>' +
+    '<p>多謝你嚟到會場搵楓鈴。<br>呢個印仔已經入咗你嘅蓋章冊，下一場再嚟儲下一隻色，拼齊彩虹啦。</p>' +
     '<div class="row"><button class="primary-btn" data-close>好呀</button></div>'
   );
 }
-function leafRain(){
+function leafRain(ev){
   if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   for (var i = 0; i < 26; i++) {
     var leaf = document.createElement("div");
@@ -913,7 +1067,10 @@ function leafRain(){
     var size = 14 + Math.random() * 20;
     leaf.style.left = (Math.random() * 100) + "vw";
     leaf.style.width = size + "px"; leaf.style.height = size + "px";
-    leaf.style.color = ["#d9552c","#e8a13a","#ef8348"][i % 3];
+    var info = ev ? stampInfo(ev) : null;
+    leaf.style.color = i % 3 === 0 && info
+      ? info.color
+      : RAINBOW[i % RAINBOW.length].color;
     leaf.style.animationDuration = (2.2 + Math.random() * 1.8) + "s";
     leaf.style.animationDelay = (Math.random() * 0.7) + "s";
     document.body.appendChild(leaf);
