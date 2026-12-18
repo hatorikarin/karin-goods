@@ -679,6 +679,10 @@ var GOODS = [
   { id:"rg34-warmer",   event:"rg34", name:"電暖蛋",     type:"雜貨",   obtain:"周邊", img:"images/rg34-02.png", note:"" },
   { id:"rg34-keychain", event:"rg34", name:"光柵鎖匙扣", type:"鎖匙扣", obtain:"周邊", img:"images/rg34-03.png", note:"" },
   { id:"rg34-tsa-lock", event:"rg34", name:"TSA鎖",      type:"雜貨",   obtain:"周邊", img:"images/rg34-04.png", note:"" },
+  { id:"rg34-cooling-sheet", event:"rg34", name:"手機散熱貼", type:"雜貨", obtain:"周邊", img:"images/rg34-05.png", note:"" },
+  { id:"rg34-vtuberhk-story", event:"rg34", name:"VtuberHK Story", type:"簿類", obtain:"周邊", img:"images/rg34-06.png", note:"" },
+  { id:"rg34-xmas-card", event:"rg34", name:"親簽聖誕卡", type:"卡", obtain:"特典", img:"images/rg34-07.png", note:"" },
+  { id:"rg34-shoryuken-postcard", event:"rg34", name:"昇龍拳名信片", type:"卡", obtain:"免費", img:"images/rg34-08.png", note:"" },
   /* RG33 */
   { id:"rg33-01", event:"rg33", name:"A4貼紙簿",                 type:"簿類",   obtain:"周邊", img:"images/rg33-01.png", note:"" },
   { id:"rg33-02", event:"rg33", name:"微型積木",                 type:"雜貨",   obtain:"周邊", img:"images/rg33-02.png", note:"" },
@@ -703,7 +707,7 @@ var GOODS = [
   { id:"rg32-05", event:"rg32", name:"御守（常滿）",             type:"御守",   obtain:"周邊", img:"images/rg32-05.png", note:"" },
   { id:"rg32-06", event:"rg32", name:"御守（財自）",             type:"御守",   obtain:"周邊", img:"images/rg32-06.png", note:"" },
   { id:"rg32-07", event:"rg32", name:"Delay No More便條本",      type:"文具",   obtain:"周邊", img:"images/rg32-07.png", note:"" },
-  { id:"rg32-08", event:"rg32", name:"豆豆立牌（魔法少女）",     type:"立牌",   obtain:"周邊", img:"images/rg32-08.png", note:"" },
+  { id:"rg32-08", event:"rg32", name:"豆豆立牌（邪惡楓鈴）",     type:"立牌",   obtain:"周邊", img:"images/rg32-08.png", note:"" },
   { id:"rg32-09", event:"rg32", name:"6cm立牌（壹紫楓行）",      type:"立牌",   obtain:"周邊", img:"images/rg32-09.png", note:"" },
   { id:"rg32-10", event:"rg32", name:"子母匙扣",                 type:"鎖匙扣", obtain:"周邊", img:"images/rg32-10.png", note:"", soldOut:true },
   { id:"rg32-11", event:"rg32", name:"鐳射亞加力色紙（兔女郎）", type:"色紙",   obtain:"周邊", img:"images/rg32-11.png", note:"" },
@@ -1361,6 +1365,27 @@ function checkStampHash(){
 renderAll();
 checkStampHash();
 window.addEventListener("hashchange", checkStampHash);
+</script>
+<script>
+/* 開 app 自動 check 新版：同上次見到嘅版本唔同就 reload 一次，
+   用戶標記存喺 localStorage，reload 唔會清走。 */
+(function(){
+  try {
+    if (!window.fetch || location.protocol.indexOf("http") !== 0) return;
+    fetch(location.pathname, { method:"HEAD", cache:"no-store" }).then(function(r){
+      var tag = r.headers.get("ETag") || r.headers.get("Last-Modified");
+      if (!tag) return;
+      var KEY = "karin-goods-version", seen = null;
+      try { seen = localStorage.getItem(KEY); } catch(e){}
+      if (seen && seen !== tag && !sessionStorage.getItem("karin-goods-reloaded")) {
+        try { localStorage.setItem(KEY, tag); sessionStorage.setItem("karin-goods-reloaded","1"); } catch(e){}
+        location.reload();
+      } else {
+        try { localStorage.setItem(KEY, tag); } catch(e){}
+      }
+    }).catch(function(){});
+  } catch(e){}
+})();
 </script>
 </body>
 </html>
